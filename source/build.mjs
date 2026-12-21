@@ -58,7 +58,7 @@ const page = (nom, titre, description, corps, ton = '') => {
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/img/favicon-32x32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 ${nom === 'index' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'EirSpace', url: SITE, logo: SITE + 'assets/img/manifest-icon-512.png', email: MAIL, foundingDate: '2010', sameAs: [INSTA, LINKEDIN, GITHUB], address: { '@type': 'PostalAddress', streetAddress: '1 avenue du Docteur Albert Schweitzer', postalCode: '33400', addressLocality: 'Talence', addressCountry: 'FR' } })}</script>\n` : ''}</head>
 <body${ton ? ` class="ton-${ton}"` : ''}>
 <a class="aller" href="#contenu">Aller au contenu</a>
@@ -79,7 +79,7 @@ ${corps}
 </div>
 <div class="bas"><span>EirSpace, association loi 1901</span><span><a href="${INSTA}">Instagram</a> &nbsp; <a href="${LINKEDIN}">LinkedIn</a> &nbsp; <a href="${TELEGRAM}">Telegram</a> &nbsp; <a href="${GITHUB}">GitHub</a></span></div>
 </div></footer>
-<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
 </body>
 </html>
 `);
@@ -141,9 +141,12 @@ ${appel}`);
 page('skyfinder', 'SkyFinder, le drone à ailes basculantes | EirSpace', "SkyFinder décolle à la verticale et doit déployer ses ailes en vol pour devenir un avion. Un projet étudiant d'EirSpace, à l'ENSEIRB-MATMECA.", `
 <section class="scene noir bascule" data-mode="avion">${rendus}
 <div class="dans"><div class="texte"><h1>SkyFinder</h1><p class="intro">Un drone décolle de n'importe où, mais ne va pas loin. Un avion va loin, mais il lui faut une piste. SkyFinder replie ses ailes pour faire les deux.</p>
-<p class="boutons"><a class="bouton" href="https://youtu.be/XL2R9X-Kn7s">Voir le vol d'essai en vidéo</a></p></div>
+<p class="boutons"><a class="bouton" href="#vol">Voir le vol d'essai</a></p></div>
 ${reglage}</div>
 </section>
+<section class="film" id="vol"><video muted loop playsinline preload="none" poster="assets/img/photos/skyfinder-vol.webp" width="1600" height="900" aria-label="SkyFinder en vol stationnaire, vu du dessous" data-src="assets/video/skyfinder-vol.mp4" data-mobile="assets/video/skyfinder-vol-mobile.mp4"></video>
+<div class="dans"><h2>SkyFinder en vol</h2><p>Un vol d'essai en mode drone, les ailes repliées.</p>
+<p class="boutons"><a class="bouton" href="https://youtu.be/XL2R9X-Kn7s">Voir la vidéo sur YouTube</a><button class="bouton clair lecture" type="button" hidden>Mettre en pause</button></p></div></section>
 <section class="bande"><div class="dans"><p class="enonce">On l'a imaginé pour les premières heures après un séisme, quand il faut retrouver des victimes vite et sur une grande zone.</p>
 <div class="colonnes">
 <div><h3>Il vole en mode drone</h3><p>Le prototype décolle à la verticale et tient le stationnaire. On l'a commencé en octobre 2025, pour le Dassault UAV Challenge.</p></div>

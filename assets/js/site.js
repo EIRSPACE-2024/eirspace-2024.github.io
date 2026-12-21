@@ -73,3 +73,19 @@ for (const b of filtres) b.addEventListener('click', () => {
     s.hidden = engins.every((e) => e.hidden);
   }
 });
+
+// Vidéo plein écran : chargée à l'approche, arrêtée hors de l'écran ou si le visiteur la met en pause
+for (const film of document.querySelectorAll('.film')) {
+  const video = film.querySelector('video'), bouton = film.querySelector('.lecture');
+  let arret = matchMedia('(prefers-reduced-motion: reduce)').matches, vue = false;
+  const regler = () => {
+    bouton.textContent = arret ? 'Lire la vidéo' : 'Mettre en pause';
+    if (arret || !vue) { video.pause(); return; }
+    if (!video.src) video.src = innerWidth > 900 ? video.dataset.src : video.dataset.mobile;
+    video.play().catch((e) => { if (e.name === 'NotAllowedError') { arret = true; regler(); } });
+  };
+  bouton.hidden = false;
+  bouton.addEventListener('click', () => { arret = !arret; regler(); });
+  new IntersectionObserver(([e]) => { vue = e.isIntersecting; regler(); }, { rootMargin: '200px' }).observe(film);
+  regler();
+}

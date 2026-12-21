@@ -244,3 +244,11 @@ a:hover{text-decoration-thickness:2px}
 .logos img{width:auto;height:auto;max-width:100%}
 .logos .ecole{width:200px}.logos .fondation{width:210px}.logos .rs{width:76px}.logos .akkodis{width:180px}
 @media(max-width:900px){.logos{grid-template-columns:1fr 1fr}}
+
+/* Vidéo plein écran, muette et en boucle */
+.film{position:relative;min-height:min(calc(100svh - 72px),880px);display:flex;align-items:flex-end;overflow:hidden;background:#5fa9f5}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .dans{position:relative;width:100%;max-width:calc(var(--large) + 2*var(--marge));padding:48px var(--marge) clamp(40px,6vw,80px)}
+.film p{max-width:30em;margin-top:16px;font-size:clamp(17px,1.4vw,20px)}.film .boutons{margin-top:28px}
+.lecture{font-family:inherit;font-size:inherit;cursor:pointer}.lecture[hidden]{display:none}
+@media(max-width:900px){.film{min-height:0;flex-direction:column;align-items:stretch;background:var(--blanc)}.film video{position:static;height:auto;aspect-ratio:4/4.2;object-position:56% 50%}.film .dans{padding-top:32px}}
