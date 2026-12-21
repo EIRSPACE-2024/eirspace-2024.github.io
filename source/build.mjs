@@ -58,7 +58,7 @@ const page = (nom, titre, description, corps, ton = '') => {
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/img/favicon-32x32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 ${nom === 'index' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'EirSpace', url: SITE, logo: SITE + 'assets/img/manifest-icon-512.png', email: MAIL, foundingDate: '2010', sameAs: [INSTA, LINKEDIN, GITHUB], address: { '@type': 'PostalAddress', streetAddress: '1 avenue du Docteur Albert Schweitzer', postalCode: '33400', addressLocality: 'Talence', addressCountry: 'FR' } })}</script>\n` : ''}</head>
 <body${ton ? ` class="ton-${ton}"` : ''}>
 <a class="aller" href="#contenu">Aller au contenu</a>
@@ -177,7 +177,7 @@ ${reglage}</div>
 </div></section>
 <section class="bande"><div class="dans duo inverse">
 <figure>${photo('skyfinder-airexpo-equipe', "Six membres d'EirSpace autour de SkyFinder, devant le stand de l'association")}</figure>
-<div><h2>À l'Airexpo</h2><p class="intro">En mai 2026, on a présenté SkyFinder sur notre stand, ailes ouvertes, à côté des fusées de l'association.</p></div>
+<div><h2>À Airexpo</h2><p class="intro">En mai 2026, on a présenté SkyFinder sur notre stand, ailes ouvertes, à côté des fusées de l'association.</p></div>
 </div></section>
 <section class="bande"><div class="dans"><h2>L'équipe SkyFinder</h2><div class="membres quatuor">${[['Aamir Asmal', 'Chef de projet, mécatronique', 'aamir-asmal'], ['Ilona Leroy', 'Mécatronique', 'ilona-leroy'], ['Maxime Lesca', 'Informatique embarquée, PX4', 'maxime-lesca'], ['Tanguy Renaudin', 'Informatique embarquée, PX4', 'tanguy-renaudin']].map(([n, r, f]) => `<div>${img(`equipe/2026-2027-${f}.webp`, n)}<h3>${n}</h3><p>${r}</p></div>`).join('')}</div></div></section>
 <section class="bande noir incruste"><div class="dans duo">
@@ -263,7 +263,7 @@ ${titrePage('Nous écrire', 'Pour rejoindre l’association, nous inviter ou par
 <section class="bande" style="padding-top:0"><div class="dans"><p style="font-size:clamp(20px,3.4vw,44px);font-weight:600;overflow-wrap:anywhere"><a href="mailto:${MAIL}">${MAIL}</a></p>
 <div class="colonnes"><div><h3>Nous suivre</h3><p><a href="${INSTA}">Instagram</a><br><a href="${LINKEDIN}">LinkedIn</a><br><a href="${GITHUB}">GitHub</a></p></div><div><h3>Discuter avec les membres</h3><p>Les annonces et les dates passent par <a href="${TELEGRAM}">le groupe Telegram</a>.</p></div><div><h3>Nous trouver</h3><p>ENSEIRB-MATMECA<br>1 avenue du Docteur Albert Schweitzer<br>33400 Talence</p></div></div></div></section>
 <section class="bande appel" id="partenaires"><div class="dans"><div><h2>Devenir partenaire</h2><p>Vous pouvez nous aider avec du matériel, un accès à vos machines, des conseils ou un financement. On met votre logo sur nos fusées, nos drones et nos supports, et on vient volontiers vous présenter les projets.</p></div><p class="boutons"><a class="bouton" href="mailto:${MAIL}?subject=Partenariat%20EirSpace">Demander le dossier</a></p></div></section>
-<section class="bande"><div class="dans duo haut"><h2>Ils nous soutiennent</h2><p class="enonce">Merci à l'ENSEIRB-MATMECA, à la Chaire Espace de la Fondation Bordeaux Université, à RS et à Akkodis, qui ont accompagné notre campagne C'Space 2026.</p></div></section>`);
+<section class="bande"><div class="dans duo haut"><h2>Ils nous soutiennent</h2><p class="enonce">Merci à l'ENSEIRB-MATMECA, à la Chaire Espace de la Fondation Bordeaux Université, à RS et à Akkodis, qui ont accompagné notre campagne C'Space 2026.</p></div><div class="dans"><ul class="logos"><li><a href="https://enseirb-matmeca.bordeaux-inp.fr/fr"><img class="ecole" src="assets/img/partenaires/enseirb-matmeca.svg" alt="ENSEIRB-MATMECA, Bordeaux INP" width="200" height="55" loading="lazy"></a></li><li><a href="https://www.fondation.univ-bordeaux.fr/projet/chaire-espace"><img class="fondation" src="assets/img/partenaires/fondation-bordeaux-universite.webp" alt="Chaire Espace, Fondation Bordeaux Université" width="439" height="175" loading="lazy"></a></li><li><a href="https://fr.rs-online.com/web/"><img class="rs" src="assets/img/partenaires/rs.svg" alt="RS" width="50" height="50" loading="lazy"></a></li><li><a href="https://www.akkodis.com/fr"><img class="akkodis" src="assets/img/partenaires/akkodis.webp" alt="Akkodis" width="192" height="24" loading="lazy"></a></li></ul></div></section>`);
 
 /* ---------- Inventaire ---------- */
 // Objets d'exemple de la démonstration : aucun lien avec le vrai stock

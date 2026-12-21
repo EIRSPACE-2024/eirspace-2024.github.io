@@ -117,9 +117,9 @@ a:hover{text-decoration-thickness:2px}
 .liste{margin-top:36px;display:grid;gap:30px}
 .liste p{color:var(--gris);margin-top:6px}
 .noir .liste p{color:var(--sur-noir)}
-.appel{background:var(--ambre)}
-.appel .dans{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:32px}
-.appel p{margin-top:16px;max-width:52ch}.appel .boutons{margin-top:0}
+.appel{background:var(--ambre);padding-block:clamp(32px,3.2vw,48px)}
+.appel .dans{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px 32px}
+.appel p{margin-top:10px;max-width:52ch}.appel .boutons{margin-top:0}
 
 /* Pages */
 .titre{padding:clamp(56px,7vw,104px) var(--marge) clamp(40px,4.5vw,64px)}
@@ -219,7 +219,7 @@ a:hover{text-decoration-thickness:2px}
 .membres h3{font-size:18px;font-stretch:100%;letter-spacing:-.005em;margin-top:14px}
 .membres p{font-size:15px;line-height:1.4;color:var(--gris);margin-top:4px}
 .membres.petits{grid-template-columns:repeat(7,1fr)}
-.membres .vide{aspect-ratio:4/5;background:var(--papier) url(../img/embleme-noir.svg) center/42% no-repeat}
+.membres .vide{aspect-ratio:4/5;background:var(--papier) url(../img/embleme-noir.svg) 56.6% 50%/42% no-repeat} /* 56.6% : centre la fusée, pas le logo avec son étoile */
 @media(max-width:1000px){.membres{grid-template-columns:repeat(3,1fr)}.membres.petits{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:560px){.membres,.membres.petits{grid-template-columns:1fr 1fr}}
 .presidences{columns:3 260px;column-gap:48px;margin-top:32px}
@@ -237,3 +237,10 @@ a:hover{text-decoration-thickness:2px}
 @media(max-width:900px){.pied .haut{grid-template-columns:1fr 1fr}.pied .haut>:first-child,.pied address{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:420px){.engin.paysage{grid-template-columns:110px 1fr}.engin.paysage img{width:110px}}
+
+/* Logos des partenaires */
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:32px clamp(24px,4vw,64px);align-items:center;margin:clamp(40px,4.5vw,64px) 0 0;padding:0;list-style:none}
+.logos a{display:flex;align-items:center;justify-content:center;min-height:96px}
+.logos img{width:auto;height:auto;max-width:100%}
+.logos .ecole{width:200px}.logos .fondation{width:210px}.logos .rs{width:76px}.logos .akkodis{width:180px}
+@media(max-width:900px){.logos{grid-template-columns:1fr 1fr}}

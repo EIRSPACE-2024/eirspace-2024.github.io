@@ -12,7 +12,7 @@ export const saisons = [
     { type: 'minif', nom: "Beaujol'Eirb", an: 2026, vol: 'nominal', texte: "Une mini-fusée en forme de bouteille, à deux diamètres, avec une coiffe couleur bouchon. Lancée le 15 juillet 2026 au camp de Ger, parachute déployé. Équipe : Quentin, Armand, Adrien, Virgile et Matthieu." },
     { type: 'minif', nom: 'Missile Sol-Eirb', an: 2026, vol: 'balistique', texte: "Qualifiée et lancée le même jour que Beaujol'Eirb. Équipe : Tylan, Fabian, Matisse, Arthur et Killian." },
     { type: 'drone', nom: 'DroneLoad 2026', etat: '3e place', texte: "Troisième place à la finale du concours de Planète Sciences et Safran, sur le thème « Transporte, coopère et explore ». L'équipe était menée par Maxime Lesca." },
-    { type: 'drone', nom: 'SkyFinder', etat: 'Lancement du projet', lien: 'skyfinder.html', texte: "Début du projet en octobre 2025, dans le cadre du Dassault UAV Challenge : un avion qui replie ses ailes pour devenir un drone. Premier vol stationnaire, et présentation à l'Airexpo en mai 2026." },
+    { type: 'drone', nom: 'SkyFinder', etat: 'Lancement du projet', lien: 'skyfinder.html', texte: "Début du projet en octobre 2025, dans le cadre du Dassault UAV Challenge : un avion qui replie ses ailes pour devenir un drone. Premier vol stationnaire, et présentation à Airexpo en mai 2026." },
     { type: 'autre', nom: 'Multi-inventory', etat: 'En service', lien: 'inventaire.html', texte: "L'inventaire du local, avec une scannette pour téléphone, des prêts et des réservations. Développé par Aamir Asmal pendant l'été 2026." },
   ]},
   { annee: '2023-2024', titre: 'Cinq projets inscrits, deux décollages', projets: [
