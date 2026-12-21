@@ -25,7 +25,7 @@ Photos d'équipe : 480 x 600 px, `.webp`, dans `assets/img/equipe`.
 
 ## Modèle 3D de SkyFinder
 
-`assets/3d` contient la visionneuse et les deux modèles (mode drone, mode avion). Le navigateur ne les charge que lorsque le modèle approche de l'écran. Si la 3D ne marche pas, les images `skyfinder-mode-*.webp` restent affichées. Elles sont prises dans le modèle, sous l'angle de départ : à refaire si on change le modèle ou l'éclairage.
+`assets/3d` contient la visionneuse et les deux modèles (mode drone, mode avion). Le navigateur ne les charge que lorsque le modèle approche de l'écran. Si la 3D ne peut pas démarrer, un message et les images `skyfinder-mode-*.webp` la remplacent. Elles sont prises dans le modèle, sous l'angle de départ : à refaire si on change le modèle ou l'éclairage.
 
 Le code de la visionneuse est dans `source/3d/viewer.js`. Pour la reconstruire après une modification, dans un dossier à part :
 

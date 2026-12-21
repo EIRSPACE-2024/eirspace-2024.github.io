@@ -17,17 +17,22 @@ for (const bloc of document.querySelectorAll('.bascule')) {
   });
 }
 
-// SkyFinder en 3D : chargé quand le modèle approche de l'écran, sinon les images restent
+// SkyFinder en 3D : chargé quand le modèle approche de l'écran. Les images ne servent que si la 3D échoue
 let moteur;
 const lancer3d = (bloc) => {
   moteur ||= new Promise((ok, non) => {
     const s = document.createElement('script');
-    s.src = 'assets/3d/skyfinder-3d.js'; s.onload = ok; s.onerror = non;
+    s.src = 'assets/3d/skyfinder-3d.js?v=2'; s.onload = ok; s.onerror = non;
     document.head.append(s);
   });
-  moteur.then(() => window.skyfinder3d(bloc)).catch(() => bloc.classList.remove('en-3d'));
+  bloc.querySelector('.vues').addEventListener('pointerdown', () => bloc.classList.add('touche'), { once: true });
+  moteur.then(() => window.skyfinder3d(bloc)).catch((e) => {
+    console.warn('SkyFinder 3D :', e);
+    bloc.classList.remove('en-3d'); bloc.classList.add('sans-3d');
+    bloc.querySelector('.attente').textContent = "La 3D n'a pas pu démarrer. Vérifie l'accélération graphique du navigateur.";
+  });
 };
-if (!navigator.connection?.saveData) {
+{
   const guet = new IntersectionObserver((vus) => {
     for (const v of vus) if (v.isIntersecting) { guet.unobserve(v.target); lancer3d(v.target); }
   }, { rootMargin: '300px' });

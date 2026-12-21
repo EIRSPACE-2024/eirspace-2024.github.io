@@ -97,7 +97,7 @@ window.skyfinder3d = async (bloc) => {
     const p = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, 0.1], ArrowDown: [0, -0.1] }[e.key];
     if (p) { e.preventDefault(); tourner(...p); }
   });
-  bloc.addEventListener('mode', () => montrer(bloc.dataset.mode).catch(() => bloc.classList.remove('en-3d')));
+  bloc.addEventListener('mode', () => montrer(bloc.dataset.mode).catch(() => bloc.classList.replace('en-3d', 'sans-3d')));
   // Refaire les images d'attente : poser l'appareil, puis enregistrer l'image
   bloc.vue3d = { poser: (a, b) => { lacet = a; tangage = b; dessiner(); return toile.toDataURL('image/png'); } };
 };

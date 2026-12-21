@@ -58,7 +58,7 @@ const page = (nom, titre, description, corps, ton = '') => {
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/img/favicon-32x32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 ${nom === 'index' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'EirSpace', url: SITE, logo: SITE + 'assets/img/manifest-icon-512.png', email: MAIL, foundingDate: '2010', sameAs: [INSTA, LINKEDIN, GITHUB], address: { '@type': 'PostalAddress', streetAddress: '1 avenue du Docteur Albert Schweitzer', postalCode: '33400', addressLocality: 'Talence', addressCountry: 'FR' } })}</script>\n` : ''}</head>
 <body${ton ? ` class="ton-${ton}"` : ''}>
 <a class="aller" href="#contenu">Aller au contenu</a>
@@ -79,7 +79,7 @@ ${corps}
 </div>
 <div class="bas"><span>EirSpace, association loi 1901</span><span><a href="${INSTA}">Instagram</a> &nbsp; <a href="${LINKEDIN}">LinkedIn</a> &nbsp; <a href="${TELEGRAM}">Telegram</a> &nbsp; <a href="${GITHUB}">GitHub</a></span></div>
 </div></footer>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/site.js?v=2"></script>
 </body>
 </html>
 `);
@@ -90,9 +90,9 @@ const modes = {
   drone: 'Ailes repliées le long du fuselage. Il décolle à la verticale, comme un quadricoptère.',
   avion: 'Ailes déployées, 2,1 m d’envergure. Il vole comme un avion.',
 };
-// Modèle 3D de SkyFinder. Les images sont prises dans le modèle lui-même, sous l'angle de départ :
-// elles tiennent la place pendant le chargement, sans qu'on voie le passage à la 3D.
-const rendus = `<div class="vues">${photo('skyfinder-mode-avion', 'SkyFinder ailes déployées, en mode avion', 'class="avion"')}${photo('skyfinder-mode-drone', 'SkyFinder ailes repliées, en mode drone', 'class="drone"')}</div>`;
+// Modèle 3D de SkyFinder. Les images ne servent que de secours : elles s'affichent
+// seulement si la 3D ne peut pas démarrer.
+const rendus = `<div class="vues"><p class="attente" role="status">Chargement du modèle 3D…</p><p class="invite">Glisse pour le faire tourner</p>${photo('skyfinder-mode-avion', 'SkyFinder ailes déployées, en mode avion', 'class="avion" loading="lazy"')}${photo('skyfinder-mode-drone', 'SkyFinder ailes repliées, en mode drone', 'class="drone" loading="lazy"')}</div>`;
 const reglage = `<div class="reglage"><div class="choix" role="group" aria-label="Mode de vol"><button type="button" data-mode="drone" data-dit="${modes.drone}" aria-pressed="false">Mode drone</button><button type="button" data-mode="avion" data-dit="${modes.avion}" aria-pressed="true">Mode avion</button></div>
 <p class="dit" aria-live="polite">${modes.avion}</p></div>`;
 const bascule = `<div class="bascule" data-mode="avion">${rendus}${reglage}</div>`;

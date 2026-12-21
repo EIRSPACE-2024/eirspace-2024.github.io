@@ -82,10 +82,14 @@ a:hover{text-decoration-thickness:2px}
 
 /* Bascule SkyFinder */
 .bascule .vues{position:relative;aspect-ratio:13/10}
-.bascule .vues img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s}
+.bascule .vues img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s;display:none}
 .bascule[data-mode=drone] .drone,.bascule[data-mode=avion] .avion{opacity:1}
 .toile{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}.toile:active{cursor:grabbing}
-.bascule.en-3d .vues img{opacity:0}
+.bascule.sans-3d .vues img{display:block}.bascule.sans-3d .toile,.bascule.en-3d .attente{display:none}
+.attente,.invite{position:absolute;inset-inline:0;text-align:center;font-size:15px;color:var(--sur-noir);pointer-events:none;margin:0}
+.attente{top:50%}.sans-3d .attente{top:auto;bottom:0}.invite{bottom:0;opacity:0;transition:opacity .45s}.en-3d:not(.touche) .invite{opacity:1}
+@media(min-width:901px){.scene .invite,.scene.sans-3d .attente{bottom:auto;top:28px}}
+@media(scripting:none){.bascule .vues img{display:block}.bascule .attente{display:none}}
 .scene{position:relative;min-height:min(calc(100svh - 72px),900px);display:flex;overflow:clip}
 .scene .vues{position:absolute;inset:0 0 0 auto;width:72%;aspect-ratio:auto}
 .scene .dans{position:relative;width:100%;max-width:calc(var(--large) + 2*var(--marge));padding:clamp(40px,5vw,80px) var(--marge) clamp(36px,4vw,64px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;pointer-events:none}
