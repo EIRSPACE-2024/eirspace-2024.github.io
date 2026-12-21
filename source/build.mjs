@@ -40,10 +40,26 @@ const typo = (t) => t.replace(/'/g, '’').replace(/ ([:;?!»])/g, '\u00a0$1').r
 const typoHtml = (h) => h.replace(/>([^<]+)</g, (_, t) => `>${typo(t)}<`);
 
 // ton : 'noir' pour un en-tête noir, accordé au haut de la page
+// Données lues par Google (schema.org) : l'association, le site, la page, et la vidéo de SkyFinder
+const association = {
+  '@type': 'Organization', '@id': SITE + '#association', name: 'EirSpace', alternateName: ['EIRSPACE', 'EirSpace ENSEIRB-MATMECA'], url: SITE, logo: SITE + 'assets/img/manifest-icon-512.png', image: SITE + 'assets/img/partage.jpg',
+  description: "Association aérospatiale étudiante de l'ENSEIRB-MATMECA : fusées, drones et astronomie.", email: MAIL, foundingDate: '2010', sameAs: [INSTA, LINKEDIN, GITHUB, TELEGRAM],
+  parentOrganization: { '@type': 'CollegeOrUniversity', name: 'ENSEIRB-MATMECA', url: 'https://enseirb-matmeca.bordeaux-inp.fr/fr' },
+  address: { '@type': 'PostalAddress', streetAddress: '1 avenue du Docteur Albert Schweitzer', postalCode: '33400', addressLocality: 'Talence', addressRegion: 'Nouvelle-Aquitaine', addressCountry: 'FR' },
+};
+const donnees = (nom, titre, description, url, image) => {
+  const graphe = [association, { '@type': 'WebSite', '@id': SITE + '#site', name: 'EirSpace', url: SITE, inLanguage: 'fr-FR', publisher: { '@id': SITE + '#association' } },
+    { '@type': 'WebPage', '@id': url + '#page', url, name: titre, description, inLanguage: 'fr-FR', isPartOf: { '@id': SITE + '#site' }, about: { '@id': SITE + '#association' }, primaryImageOfPage: image }];
+  if (nom !== 'index') graphe.push({ '@type': 'BreadcrumbList', itemListElement: [['Accueil', SITE], [Object.fromEntries(onglets)[nom] || 'Mentions légales', url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
+  if (nom === 'skyfinder') graphe.push({ '@type': 'VideoObject', name: 'SkyFinder en vol', description: "Vol d'essai de SkyFinder en mode drone, les ailes repliées.", thumbnailUrl: SITE + 'assets/img/photos/skyfinder-vol.webp', contentUrl: SITE + 'assets/video/skyfinder-vol.mp4', uploadDate: '2026-12-21T23:30:00+01:00', duration: 'PT13S', publisher: { '@id': SITE + '#association' } });
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graphe })}</script>\n`;
+};
+// Image affichée quand on partage la page : partage-<page>.jpg si elle existe, sinon partage.jpg (1200 x 630)
+const partage = { skyfinder: "SkyFinder en mode avion, image de synthèse", fusees: "Beaujol'Eirb quitte sa rampe de lancement", drones: 'Le drone EirSpace en vol à la finale DroneLoad 2026' };
 const page = (nom, titre, description, corps, ton = '') => {
   const logo = ton === 'noir' ? 'blanc' : 'noir';
   titre = typo(titre); description = typo(description); corps = typoHtml(corps);
-  const url = SITE + (nom === 'index' ? '' : nom);
+  const url = SITE + (nom === 'index' ? '' : nom), image = `${SITE}assets/img/partage${partage[nom] ? '-' + nom : ''}.jpg`;
   writeFileSync(join(racine, nom + '.html'), `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -52,14 +68,14 @@ const page = (nom, titre, description, corps, ton = '') => {
 <title>${titre}</title>
 <meta name="description" content="${description}">
 <link rel="canonical" href="${url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="EirSpace"><meta property="og:locale" content="fr_FR">
+${nom === '404' ? '' : '<meta name="robots" content="index,follow,max-image-preview:large">\n'}<meta property="og:type" content="website"><meta property="og:site_name" content="EirSpace"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="${titre}"><meta property="og:description" content="${description}">
-<meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}assets/img/partage.jpg">
+<meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${typo(partage[nom] || "EirSpace, association aérospatiale de l'ENSEIRB-MATMECA")}">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/img/favicon-32x32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="assets/css/site.css?v=6">
-${nom === 'index' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'EirSpace', url: SITE, logo: SITE + 'assets/img/manifest-icon-512.png', email: MAIL, foundingDate: '2010', sameAs: [INSTA, LINKEDIN, GITHUB], address: { '@type': 'PostalAddress', streetAddress: '1 avenue du Docteur Albert Schweitzer', postalCode: '33400', addressLocality: 'Talence', addressCountry: 'FR' } })}</script>\n` : ''}</head>
+${nom === '404' ? '' : donnees(nom, titre, description, url, image)}</head>
 <body${ton ? ` class="ton-${ton}"` : ''}>
 <a class="aller" href="#contenu">Aller au contenu</a>
 <header class="tete"><div class="dans">
@@ -101,7 +117,7 @@ const titrePage = (h, p) => `<section class="titre"><div class="dans"><h1>${h}</
 const appel = `<section class="bande appel"><div class="dans"><div><h2>Soutenir EirSpace</h2><p>On cherche du matériel, des heures d'usinage, des conseils et des financements pour nos fusées et nos drones.</p></div><p class="boutons"><a class="bouton" href="contact#partenaires">Devenir partenaire</a></p></div></section>`;
 
 /* ---------- Accueil ---------- */
-page('index', "EirSpace, l'association aérospatiale de l'ENSEIRB-MATMECA", "Des étudiants ingénieurs de Talence conçoivent, fabriquent et font voler des fusées et des drones, et observent le ciel depuis 2010.", `
+page('index', "EirSpace, association aérospatiale ENSEIRB-MATMECA, Bordeaux", "EirSpace est l'association aérospatiale étudiante de l'ENSEIRB-MATMECA (Bordeaux INP), à Talence. Fusées, drones et astronomie depuis 2010.", `
 <section class="ouverture">
 <picture><source media="(max-width:900px)" srcset="assets/img/photos/hero-mobile.webp">${photo('hero-large', "La mini-fusée Beaujol'Eirb en vol au-dessus du camp de Ger", 'fetchpriority="high"')}</picture>
 <div class="dans"><h1>On construit des fusées et des drones, puis on les fait voler.</h1>
@@ -195,7 +211,7 @@ const classe = { nominal: 'n', balistique: 'b', torche: 'b', lance: 'l' };
 const ans = [...new Set(vols.map((v) => v.an))].sort();
 const issues = ['nominal', 'lance', 'balistique', 'torche'];
 const dit = { nominal: 'vol nominal', balistique: 'vol balistique', torche: 'parachute en torche', lance: 'vol réalisé, résultat non archivé' };
-page('fusees', "Nos fusées | EirSpace", "Mini-fusées et fusées expérimentales conçues par les étudiants d'EirSpace et lancées au C'Space avec le CNES et Planète Sciences.", `
+page('fusees', "Fusées étudiantes à Bordeaux : mini-fusées et fusex | EirSpace", "Mini-fusées et fusées expérimentales conçues par les étudiants d'EirSpace, à l'ENSEIRB-MATMECA, et lancées au C'Space avec le CNES et Planète Sciences.", `
 ${titrePage('Nos fusées', "On les dessine et on les fabrique pendant l'année scolaire. En juillet, on les emmène au C'Space, la campagne de lancement du CNES et de Planète Sciences. Il faut d'abord passer les qualifications, et ensuite seulement on lance.")}
 <figure class="pleine">${photo('pas-de-tir', "Le pas de tir du C'Space au camp de Ger", 'fetchpriority="high"')}<figcaption class="credit">Le pas de tir au camp de Ger, près de Tarbes. ${AUDE}</figcaption></figure>
 <section class="bande"><div class="dans duo haut">
@@ -213,7 +229,7 @@ ${titrePage('Nos fusées', "On les dessine et on les fabrique pendant l'année s
 ${appel}`);
 
 /* ---------- Drones ---------- */
-page('drones', 'Drones autonomes et FPV | EirSpace', "Le pôle drone d'EirSpace : troisième à DroneLoad 2026, SkyFinder et le pilotage FPV.", `
+page('drones', "Drones autonomes et FPV à Bordeaux | EirSpace", "Le pôle drone d'EirSpace, à l'ENSEIRB-MATMECA : drones autonomes, troisième place à DroneLoad 2026, projet SkyFinder et pilotage FPV.", `
 ${titrePage('Nos drones', "On fabrique des drones autonomes pour le concours DroneLoad, on fait du FPV, et on développe SkyFinder, un drone qui se transforme en avion.")}
 <figure class="pleine">${photo('droneload-2026', 'Le drone EirSpace en vol à la finale DroneLoad 2026', 'fetchpriority="high"')}<figcaption class="credit">Finale DroneLoad 2026, chez Safran.</figcaption></figure>
 <section class="bande"><div class="dans duo haut">
@@ -229,7 +245,7 @@ ${titrePage('Nos drones', "On fabrique des drones autonomes pour le concours Dro
 ${appel}`);
 
 /* ---------- Astronomie ---------- */
-page('astronomie', "Astronomie à Bordeaux | EirSpace", "Soirées d'observation, astrophotographie et sorties en observatoire avec EirSpace.", `
+page('astronomie', "Astronomie à Bordeaux et Talence | EirSpace", "Soirées d'observation, astrophotographie et sorties en observatoire avec EirSpace, l'association aérospatiale de l'ENSEIRB-MATMECA. Débutants bienvenus.", `
 <section class="astre noir">${photo('lune', 'La Lune photographiée au télescope', 'fetchpriority="high"')}<div class="dans"><h1>Observer le ciel, loin de la ville</h1><p class="intro">On sort les télescopes le soir, là où il fait vraiment nuit. Tu peux venir sans rien y connaître, on t'explique sur place.</p><p class="credit">La Lune, photographiée par le pôle astronomie.</p></div></section>
 <figure class="pleine noir">${photo('light-painting', 'Le nom EirSpace écrit à la lumière dans la nuit')}<figcaption class="credit" style="padding-bottom:16px">Pose longue pendant une soirée d'observation. Photo : Pixeirb, club photo de l'ENSEIRB-MATMECA.</figcaption></figure>
 <section class="bande"><div class="dans duo inverse"><figure>${photo('observatoire', "Des membres d'EirSpace devant une coupole d'observatoire")}<figcaption class="credit">Sortie en observatoire.</figcaption></figure>
@@ -243,7 +259,7 @@ const engin = (e) => {
   const etat = [e.vol && dit[e.vol], e.etat].filter(Boolean).join(', ');
   return `<article class="engin${im ? '' : ' sans'}${e.large ? ' grand' : ''}${e.vedette ? ' vedette' : ''}" data-type="${e.type}">${im}<div><h3>${e.lien ? `<a href="${e.lien}">${e.nom}</a>` : e.nom}</h3><p class="etat">${types[e.type]}${etat ? `, <b>${etat[0].toLowerCase() + etat.slice(1)}</b>` : ''}</p><p class="texte">${e.texte}</p></div></article>`;
 };
-page('histoire', "L'histoire d'EirSpace depuis 2010", "Toutes les fusées, tous les drones et les projets d'EirSpace, saison par saison, de Junior et Sénior à SkyFinder.", `
+page('histoire', "Histoire d'EirSpace : fusées et drones depuis 2010", "Toutes les fusées, tous les drones et les projets d'EirSpace, l'association aérospatiale de l'ENSEIRB-MATMECA, saison par saison depuis 2010.", `
 ${titrePage("Seize ans de projets", "Toni Youssef fonde le club en février 2010, avec Jérémie Prades et Khalil Sifeddine. Ils sont six, rangent leur matériel dans une armoire et construisent deux mini-fusées. Le club devient une association en avril 2017.")}
 <section class="bande" style="padding-top:0"><div class="dans">
 <div class="filtres" role="group" aria-label="Filtrer les projets" style="margin:0 0 clamp(36px,4vw,56px)">${[['tout', 'Tout'], ['minif', 'Mini-fusées'], ['fusex', 'Fusées expérimentales'], ['drone', 'Drones'], ['autre', 'Autres projets']].map(([t, n], i) => `<button type="button" data-type="${t}" aria-pressed="${!i}">${n}</button>`).join('')}</div>
@@ -254,7 +270,7 @@ ${appel}`);
 
 /* ---------- Équipe ---------- */
 const carte = (m) => `<div>${m.photo ? img(`equipe/${m.photo}.webp`, m.nom) : '<div class="vide"></div>'}<h3>${m.nom}</h3><p>${m.role}<br>${m.filiere}</p></div>`;
-page('equipe', "L'équipe 2026-2027 | EirSpace", "Le bureau 2026-2027 d'EirSpace et les équipes précédentes.", `
+page('equipe', "L'équipe 2026-2027 | EirSpace, ENSEIRB-MATMECA", "Le bureau 2026-2027 d'EirSpace et les équipes précédentes : les étudiants qui font vivre l'association aérospatiale de l'ENSEIRB-MATMECA.", `
 ${titrePage(`L'équipe ${mandats[0].annee}`, "On est quinze à faire tourner l'association cette année, pour une soixantaine de membres actifs.")}
 <section class="bande" style="padding-top:0"><div class="dans"><div class="membres" style="margin-top:0">${mandats[0].membres.map(carte).join('')}</div></div></section>
 ${mandats.slice(1).map((m, i) => `<section class="bande"><div class="dans"><h2>${m.annee}</h2><div class="membres petits">${m.membres.map(carte).join('')}</div></div></section>`).join('\n')}
@@ -262,7 +278,7 @@ ${mandats.slice(1).map((m, i) => `<section class="bande"><div class="dans"><h2>$
 ${appel}`);
 
 /* ---------- Contact ---------- */
-page('contact', 'Contact et partenariats | EirSpace', "Rejoindre EirSpace, poser une question ou devenir partenaire de nos projets de fusées et de drones.", `
+page('contact', "Contact et partenariats | EirSpace, Talence", "Rejoindre EirSpace, poser une question ou devenir partenaire de nos projets étudiants de fusées et de drones, à Talence, près de Bordeaux.", `
 ${titrePage('Nous écrire', 'Pour rejoindre l’association, nous inviter ou parler d’un partenariat, tout passe par la même adresse.')}
 <section class="bande" style="padding-top:0"><div class="dans"><p style="font-size:clamp(20px,3.4vw,44px);font-weight:600;overflow-wrap:anywhere"><a href="mailto:${MAIL}">${MAIL}</a></p>
 <div class="colonnes"><div><h3>Nous suivre</h3><p><a href="${INSTA}">Instagram</a><br><a href="${LINKEDIN}">LinkedIn</a><br><a href="${GITHUB}">GitHub</a></p></div><div><h3>Discuter avec les membres</h3><p>Les annonces et les dates passent par <a href="${TELEGRAM}">le groupe Telegram</a>.</p></div><div><h3>Nous trouver</h3><p>ENSEIRB-MATMECA<br>1 avenue du Docteur Albert Schweitzer<br>33400 Talence</p></div></div></div></section>
