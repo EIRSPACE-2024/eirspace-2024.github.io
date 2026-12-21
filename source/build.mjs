@@ -58,7 +58,7 @@ const page = (nom, titre, description, corps, ton = '') => {
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/img/favicon-32x32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/css/site.css?v=4">
+<link rel="stylesheet" href="assets/css/site.css?v=5">
 ${nom === 'index' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'EirSpace', url: SITE, logo: SITE + 'assets/img/manifest-icon-512.png', email: MAIL, foundingDate: '2010', sameAs: [INSTA, LINKEDIN, GITHUB], address: { '@type': 'PostalAddress', streetAddress: '1 avenue du Docteur Albert Schweitzer', postalCode: '33400', addressLocality: 'Talence', addressCountry: 'FR' } })}</script>\n` : ''}</head>
 <body${ton ? ` class="ton-${ton}"` : ''}>
 <a class="aller" href="#contenu">Aller au contenu</a>
@@ -79,7 +79,7 @@ ${corps}
 </div>
 <div class="bas"><span>EirSpace, association loi 1901</span><span><a href="${INSTA}">Instagram</a> &nbsp; <a href="${LINKEDIN}">LinkedIn</a> &nbsp; <a href="${TELEGRAM}">Telegram</a> &nbsp; <a href="${GITHUB}">GitHub</a></span></div>
 </div></footer>
-<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/site.js?v=4"></script>
 </body>
 </html>
 `);
@@ -241,14 +241,15 @@ const types = { minif: 'Mini-fusée', fusex: 'Fusée expérimentale', drone: 'Dr
 const engin = (e) => {
   const im = e.photo ? photo(e.photo, e.nom) : e.img ? img(`projets/${e.img}.webp`, e.nom) : '';
   const etat = [e.vol && dit[e.vol], e.etat].filter(Boolean).join(', ');
-  return `<article class="engin${im ? '' : ' sans'}${e.large ? ' grand' : ''}" data-type="${e.type}">${im}<div><h3>${e.lien ? `<a href="${e.lien}">${e.nom}</a>` : e.nom}</h3><p class="etat">${types[e.type]}${etat ? `, <b>${etat[0].toLowerCase() + etat.slice(1)}</b>` : ''}</p><p class="texte">${e.texte}</p></div></article>`;
+  return `<article class="engin${im ? '' : ' sans'}${e.large ? ' grand' : ''}${e.vedette ? ' vedette' : ''}" data-type="${e.type}">${im}<div><h3>${e.lien ? `<a href="${e.lien}">${e.nom}</a>` : e.nom}</h3><p class="etat">${types[e.type]}${etat ? `, <b>${etat[0].toLowerCase() + etat.slice(1)}</b>` : ''}</p><p class="texte">${e.texte}</p></div></article>`;
 };
 page('histoire', "L'histoire d'EirSpace depuis 2010", "Toutes les fusées, tous les drones et les projets d'EirSpace, saison par saison, de Junior et Sénior à SkyFinder.", `
 ${titrePage("Seize ans de projets", "Toni Youssef fonde le club en février 2010, avec Jérémie Prades et Khalil Sifeddine. Ils sont six, rangent leur matériel dans une armoire et construisent deux mini-fusées. Le club devient une association en avril 2017.")}
 <section class="bande" style="padding-top:0"><div class="dans">
 <div class="filtres" role="group" aria-label="Filtrer les projets" style="margin:0 0 clamp(36px,4vw,56px)">${[['tout', 'Tout'], ['minif', 'Mini-fusées'], ['fusex', 'Fusées expérimentales'], ['drone', 'Drones'], ['autre', 'Autres projets']].map(([t, n], i) => `<button type="button" data-type="${t}" aria-pressed="${!i}">${n}</button>`).join('')}</div>
-${saisons.map((s) => `<section class="saison" id="s${s.annee}"><div><h2>${s.annee}</h2><p>${s.titre}</p></div><div class="engins">${s.projets.map(engin).join('')}</div></section>`).join('\n')}
-</div></section>
+<div class="saisons"><svg class="trajectoire" aria-hidden="true" focusable="false"><path class="prevue"/><path class="volee"/><g class="points"></g><g class="engin-vol"><g class="parachute"><path class="toile-p" d="M-15-24C-15-43 15-43 15-24L7.5-27 0-24-7.5-27Z"/><path class="fils" d="M-15-24 0-13 15-24M0-24V-13"/></g><path class="flamme" d="M-3 11 0 24 3 11Z"/><path class="corps" d="M0-15C4-8 4.5-2 4.5 3L9 12 3 10H-3L-9 12-4.5 3C-4.5-2-4-8 0-15Z"/></g></svg>
+${saisons.map((s, i) => `<section class="saison${i % 2 ? ' droite' : ''}" id="s${s.annee}"><div><h2>${s.annee}</h2><p>${s.titre}</p></div><div class="engins">${s.projets.map(engin).join('')}</div></section>`).join('\n')}
+</div></div></section>
 ${appel}`);
 
 /* ---------- Équipe ---------- */

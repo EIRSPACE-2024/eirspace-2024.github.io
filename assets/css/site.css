@@ -252,3 +252,25 @@ a:hover{text-decoration-thickness:2px}
 .film p{max-width:30em;margin-top:16px;font-size:clamp(17px,1.4vw,20px)}.film .boutons{margin-top:28px}
 .lecture{font-family:inherit;font-size:inherit;cursor:pointer}.lecture[hidden]{display:none}
 @media(max-width:900px){.film{min-height:0;flex-direction:column;align-items:stretch;background:var(--blanc)}.film video{position:static;height:auto;aspect-ratio:4/4.2;object-position:56% 50%}.film .dans{padding-top:32px}}
+
+/* Histoire : les saisons alternent de chaque côté d'une trajectoire de vol */
+.saisons{position:relative}
+.saison{position:relative;padding-block:clamp(56px,6.5vw,100px)}
+.saison:first-of-type{padding-top:16px}
+.saison h2{font-size:clamp(30px,3.3vw,48px);letter-spacing:-.02em;transition:color .4s}
+.anime .saison:not(.active) h2{color:#8b8f96}
+.trajectoire{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1;fill:none}
+.prevue{stroke:#d3d5d8;stroke-width:1.5;stroke-dasharray:2 7;stroke-linecap:round}
+.volee{stroke:var(--ambre);stroke-width:2.5}
+.points circle{fill:var(--blanc);stroke:#b4b7bd;stroke-width:2;transition:stroke .3s,fill .3s}.points .passe{fill:var(--ambre);stroke:var(--ambre)}
+.engin-vol{visibility:hidden}.anime .engin-vol{visibility:visible}
+.corps{fill:var(--encre);stroke:var(--blanc);stroke-width:3;paint-order:stroke}.flamme{fill:var(--ambre);opacity:0;transition:opacity .25s}
+.parachute{transform-origin:0 -13px;transition:transform .35s,opacity .35s}.toile-p{fill:var(--ambre);stroke:var(--blanc);stroke-width:3;paint-order:stroke}.fils{stroke:var(--encre);stroke-width:1}
+.monte .parachute{transform:scale(.1);opacity:0}.monte .flamme{opacity:1}
+.engin.vedette{grid-column:1/-1;grid-template-columns:7fr 5fr;gap:clamp(20px,2.4vw,36px);align-items:end}
+.engin.vedette img,.engin.vedette[data-type=drone] img{width:100%;height:clamp(260px,27vw,400px)}
+.engin.vedette h3{font-size:clamp(24px,2.1vw,30px)}
+.anime .engin.attend{opacity:0;translate:0 22px}.anime .engin{transition:opacity .6s,translate .6s}
+@media(min-width:1001px){.saison.droite{grid-template-columns:9fr 3fr}.saison.droite>div:first-child{order:2}}
+@media(max-width:1000px){.saison{padding-left:38px}.saison>div:first-child{position:static}}
+@media(max-width:700px){.engin.vedette{grid-template-columns:1fr}.engin.vedette img,.engin.vedette[data-type=drone] img{height:240px}}

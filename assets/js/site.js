@@ -72,6 +72,7 @@ for (const b of filtres) b.addEventListener('click', () => {
     for (const e of engins) e.hidden = b.dataset.type !== 'tout' && e.dataset.type !== b.dataset.type;
     s.hidden = engins.every((e) => e.hidden);
   }
+  document.querySelector('.saisons').dispatchEvent(new Event('tri'));
 });
 
 // Vidéo plein écran : chargée à l'approche, arrêtée hors de l'écran ou si le visiteur la met en pause
@@ -88,4 +89,63 @@ for (const film of document.querySelectorAll('.film')) {
   bouton.addEventListener('click', () => { arret = !arret; regler(); });
   new IntersectionObserver(([e]) => { vue = e.isIntersecting; regler(); }, { rootMargin: '200px' }).observe(film);
   regler();
+}
+
+// Histoire : une fusée suit la trajectoire. Elle descend sous parachute vers le passé, et remonte au moteur
+const frise = document.querySelector('.saisons');
+if (frise) {
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, large = matchMedia('(min-width:1001px)');
+  const svg = frise.querySelector('.trajectoire'), prevue = svg.querySelector('.prevue'), volee = svg.querySelector('.volee');
+  const points = svg.querySelector('.points'), fusee = svg.querySelector('.engin-vol');
+  let etapes = [], table = [], y = 0, demande = 0, dernier = scrollY;
+  const tracer = () => {
+    const cadre = frise.getBoundingClientRect(), visibles = [...frise.querySelectorAll('.saison:not([hidden])')];
+    visibles.forEach((s, i) => s.classList.toggle('droite', i % 2 === 1));
+    etapes = visibles.map((s) => {
+      const r = s.getBoundingClientRect(), st = getComputedStyle(s), annee = s.firstElementChild.getBoundingClientRect(), projets = s.lastElementChild.getBoundingClientRect();
+      const x = !large.matches ? 10 : (s.classList.contains('droite') ? (projets.right + annee.left) / 2 : (annee.right + projets.left) / 2) - cadre.left;
+      return { s, x, haut: r.top - cadre.top + parseFloat(st.paddingTop), bas: r.bottom - cadre.top - parseFloat(st.paddingBottom) };
+    });
+    if (!etapes.length) return;
+    let d = `M${etapes[0].x} ${etapes[0].haut}`;
+    etapes.forEach((e, i) => {
+      const n = etapes[i + 1];
+      d += `V${e.bas}`;
+      if (n) { const m = (e.bas + n.haut) / 2; d += `C${e.x} ${m} ${n.x} ${m} ${n.x} ${n.haut}`; }
+    });
+    prevue.setAttribute('d', d); volee.setAttribute('d', d);
+    points.innerHTML = etapes.map((e) => `<circle cx="${e.x}" cy="${e.haut + 22}" r="5"/>`).join('');
+    const total = prevue.getTotalLength();
+    table = [];
+    for (let l = 0; l <= total; l += 6) { const p = prevue.getPointAtLength(l); table.push([p.y, p.x, l]); }
+    volee.style.strokeDasharray = `0 ${total}`; volee.dataset.total = total;
+    placer(true);
+  };
+  const placer = (net) => {
+    demande = 0;
+    if (calme || !table.length) return;
+    const but = Math.max(table[0][0] + 22, Math.min(table.at(-1)[0], innerHeight * 0.48 - frise.getBoundingClientRect().top));
+    y = net === true ? but : y + (but - y) * 0.16;
+    if (Math.abs(but - y) < 0.5) y = but;
+    let a = 0, b = table.length - 1;
+    while (a < b) { const m = (a + b) >> 1; if (table[m][0] < y) a = m + 1; else b = m; }
+    const [py, px, l] = table[a];
+    fusee.setAttribute('transform', `translate(${px} ${py})`);
+    volee.style.strokeDasharray = `${l} ${volee.dataset.total}`;
+    let actif = 0;
+    etapes.forEach((e, i) => { const passe = e.haut + 20 <= y; points.children[i].classList.toggle('passe', passe); if (passe) actif = i; });
+    etapes.forEach((e, i) => e.s.classList.toggle('active', i === actif));
+    if (y !== but) demande = requestAnimationFrame(placer);
+  };
+  if (!calme) {
+    frise.classList.add('anime');
+    addEventListener('scroll', () => {
+      if (Math.abs(scrollY - dernier) > 3) { svg.classList.toggle('monte', scrollY < dernier); dernier = scrollY; }
+      demande ||= requestAnimationFrame(placer);
+    }, { passive: true });
+    const guetteur = new IntersectionObserver((vus) => { for (const v of vus) if (v.isIntersecting || v.boundingClientRect.top < 0) { v.target.classList.remove('attend'); guetteur.unobserve(v.target); } }, { rootMargin: '0px 0px -8% 0px' });
+    for (const e of frise.querySelectorAll('.engin')) if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('attend'); guetteur.observe(e); }
+  }
+  frise.addEventListener('tri', () => { for (const e of frise.querySelectorAll('.attend')) e.classList.remove('attend'); tracer(); });
+  new ResizeObserver(tracer).observe(frise);
 }
