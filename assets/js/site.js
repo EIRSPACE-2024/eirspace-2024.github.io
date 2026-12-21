@@ -1,3 +1,14 @@
+// Adresses sans « .html ». Quand le site est ouvert depuis un dossier, les liens ont besoin de l'extension
+if (location.protocol === 'file:') {
+  for (const a of document.querySelectorAll('a[href]')) {
+    const h = a.getAttribute('href');
+    if (h === './') a.setAttribute('href', 'index.html');
+    else if (/^[a-z-]+(#.*)?$/.test(h)) a.setAttribute('href', h.replace(/^[a-z-]+/, '$&.html'));
+  }
+} else if (location.pathname.endsWith('.html')) {
+  history.replaceState(history.state, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+}
+
 // Menu sur téléphone
 const menu = document.querySelector('.menu'), nav = document.querySelector('.nav');
 menu.addEventListener('click', () => {

@@ -36,4 +36,6 @@ Le code de la visionneuse est dans `source/3d/viewer.js`. Pour la reconstruire a
 
 Copie tout le contenu de ce dossier à la racine du dépôt GitHub Pages. Les anciennes adresses (`rocket.html`, `team.html`, etc.) renvoient vers les nouvelles pages.
 
+Les liens s'écrivent sans `.html` (`href="histoire"`) : GitHub Pages trouve le fichier tout seul. Quand le site est ouvert depuis un dossier, `site.js` remet l'extension.
+
 Police : Archivo, licence SIL OFL (`assets/fonts/ARCHIVO-LICENCE.txt`).

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://eirspace.fr/</loc></url>
-  <url><loc>https://eirspace.fr/skyfinder.html</loc></url>
-  <url><loc>https://eirspace.fr/fusees.html</loc></url>
-  <url><loc>https://eirspace.fr/drones.html</loc></url>
-  <url><loc>https://eirspace.fr/astronomie.html</loc></url>
-  <url><loc>https://eirspace.fr/histoire.html</loc></url>
-  <url><loc>https://eirspace.fr/equipe.html</loc></url>
-  <url><loc>https://eirspace.fr/contact.html</loc></url>
-  <url><loc>https://eirspace.fr/inventaire.html</loc></url>
-  <url><loc>https://eirspace.fr/mentions-legales.html</loc></url>
+  <url><loc>https://eirspace.fr/skyfinder</loc></url>
+  <url><loc>https://eirspace.fr/fusees</loc></url>
+  <url><loc>https://eirspace.fr/drones</loc></url>
+  <url><loc>https://eirspace.fr/astronomie</loc></url>
+  <url><loc>https://eirspace.fr/histoire</loc></url>
+  <url><loc>https://eirspace.fr/equipe</loc></url>
+  <url><loc>https://eirspace.fr/contact</loc></url>
+  <url><loc>https://eirspace.fr/inventaire</loc></url>
+  <url><loc>https://eirspace.fr/mentions-legales</loc></url>
 </urlset>

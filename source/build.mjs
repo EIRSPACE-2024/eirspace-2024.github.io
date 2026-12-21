@@ -43,7 +43,7 @@ const typoHtml = (h) => h.replace(/>([^<]+)</g, (_, t) => `>${typo(t)}<`);
 const page = (nom, titre, description, corps, ton = '') => {
   const logo = ton === 'noir' ? 'blanc' : 'noir';
   titre = typo(titre); description = typo(description); corps = typoHtml(corps);
-  const url = SITE + (nom === 'index' ? '' : nom + '.html');
+  const url = SITE + (nom === 'index' ? '' : nom);
   writeFileSync(join(racine, nom + '.html'), `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -63,9 +63,9 @@ ${nom === 'index' ? `<script type="application/ld+json">${JSON.stringify({ '@con
 <body${ton ? ` class="ton-${ton}"` : ''}>
 <a class="aller" href="#contenu">Aller au contenu</a>
 <header class="tete"><div class="dans">
-<a class="marque" href="index.html" aria-label="EirSpace, accueil"><img src="assets/img/embleme-${logo}.svg" alt="" width="40" height="44"><img src="assets/img/nom-${logo}.svg" alt="" width="160" height="11"></a>
+<a class="marque" href="./" aria-label="EirSpace, accueil"><img src="assets/img/embleme-${logo}.svg" alt="" width="40" height="44"><img src="assets/img/nom-${logo}.svg" alt="" width="160" height="11"></a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav class="nav" id="nav" aria-label="Navigation principale">${onglets.map(([f, t]) => `<a href="${f}.html"${f === nom ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+<nav class="nav" id="nav" aria-label="Navigation principale">${onglets.map(([f, t]) => `<a href="${f}"${f === nom ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 </div></header>
 <main id="contenu">
 ${corps}
@@ -73,13 +73,13 @@ ${corps}
 <footer class="pied"><div class="dans">
 <div class="haut">
 <div><img src="assets/img/embleme-blanc.svg" alt="EirSpace" width="83" height="92" loading="lazy"></div>
-<ul>${onglets.slice(0, 4).map(([f, t]) => `<li><a href="${f}.html">${t}</a></li>`).join('')}</ul>
-<ul>${onglets.slice(4).map(([f, t]) => `<li><a href="${f}.html">${t}</a></li>`).join('')}<li><a href="mentions-legales.html">Mentions légales</a></li></ul>
+<ul>${onglets.slice(0, 4).map(([f, t]) => `<li><a href="${f}">${t}</a></li>`).join('')}</ul>
+<ul>${onglets.slice(4).map(([f, t]) => `<li><a href="${f}">${t}</a></li>`).join('')}<li><a href="mentions-legales">Mentions légales</a></li></ul>
 <address>ENSEIRB-MATMECA<br>1 avenue du Docteur Albert Schweitzer<br>33400 Talence<br><a href="mailto:${MAIL}">${MAIL}</a></address>
 </div>
 <div class="bas"><span>EirSpace, association loi 1901</span><span><a href="${INSTA}">Instagram</a> &nbsp; <a href="${LINKEDIN}">LinkedIn</a> &nbsp; <a href="${TELEGRAM}">Telegram</a> &nbsp; <a href="${GITHUB}">GitHub</a></span></div>
 </div></footer>
-<script src="assets/js/site.js?v=5"></script>
+<script src="assets/js/site.js?v=6"></script>
 </body>
 </html>
 `);
@@ -98,7 +98,7 @@ const reglage = `<div class="reglage"><div class="choix" role="group" aria-label
 const bascule = `<div class="bascule" data-mode="avion">${rendus}${reglage}</div>`;
 const maquette = `<div class="bascule" data-mode="drone">${rendus}</div>`;
 const titrePage = (h, p) => `<section class="titre"><div class="dans"><h1>${h}</h1><p class="intro">${p}</p></div></section>`;
-const appel = `<section class="bande appel"><div class="dans"><div><h2>Soutenir EirSpace</h2><p>On cherche du matériel, des heures d'usinage, des conseils et des financements pour nos fusées et nos drones.</p></div><p class="boutons"><a class="bouton" href="contact.html#partenaires">Devenir partenaire</a></p></div></section>`;
+const appel = `<section class="bande appel"><div class="dans"><div><h2>Soutenir EirSpace</h2><p>On cherche du matériel, des heures d'usinage, des conseils et des financements pour nos fusées et nos drones.</p></div><p class="boutons"><a class="bouton" href="contact#partenaires">Devenir partenaire</a></p></div></section>`;
 
 /* ---------- Accueil ---------- */
 page('index', "EirSpace, l'association aérospatiale de l'ENSEIRB-MATMECA", "Des étudiants ingénieurs de Talence conçoivent, fabriquent et font voler des fusées et des drones, et observent le ciel depuis 2010.", `
@@ -106,21 +106,21 @@ page('index', "EirSpace, l'association aérospatiale de l'ENSEIRB-MATMECA", "Des
 <picture><source media="(max-width:900px)" srcset="assets/img/photos/hero-mobile.webp">${photo('hero-large', "La mini-fusée Beaujol'Eirb en vol au-dessus du camp de Ger", 'fetchpriority="high"')}</picture>
 <div class="dans"><h1>On construit des fusées et des drones, puis on les fait voler.</h1>
 <p>EirSpace est l'association aérospatiale de l'ENSEIRB-MATMECA, à Talence, près de Bordeaux.</p>
-<p class="boutons"><a class="bouton" href="contact.html">Nous rejoindre</a><a class="bouton clair" href="contact.html#partenaires">Devenir partenaire</a></p>
+<p class="boutons"><a class="bouton" href="contact">Nous rejoindre</a><a class="bouton clair" href="contact#partenaires">Devenir partenaire</a></p>
 <p class="vol">Beaujol'Eirb en vol, C'Space, 15 juillet 2026.<br>Photo : Aude Meunier, Planète Sciences</p></div>
 </section>
 <section class="bande"><div class="dans"><p class="enonce">Depuis 2010, EirSpace a lancé ${vols.length} fusées, dont ${nominaux} en vol nominal. Déméter, montée à 1 650 m, a reçu le Prix CNES 2017.</p></div></section>
 <section class="bande noir"><div class="dans duo">
 <div><h2>SkyFinder, un avion qui devient drone</h2>
 <p class="intro">On est quatre à le construire. Il décolle comme un drone, puis doit ouvrir ses ailes en vol pour aller plus loin. On l'a imaginé pour chercher des victimes après un séisme.</p>
-<a class="suite" href="skyfinder.html">Découvrir SkyFinder</a></div>
+<a class="suite" href="skyfinder">Découvrir SkyFinder</a></div>
 ${bascule}
 </div></section>
 <section class="bande"><div class="dans"><h2>Nos trois pôles</h2>
 <div class="poles">
-<a class="pole" href="fusees.html">${photo('decollage-beaujoleirb', "Beaujol'Eirb quitte sa rampe de lancement")}<h3>Fusées</h3><p>Des mini-fusées construites en un an, et des fusées expérimentales qui en demandent deux ou trois. On les lance au C'Space.</p></a>
-<a class="pole" href="drones.html">${photo('droneload-2026', 'Le drone EirSpace en vol à la finale DroneLoad 2026')}<h3>Drones</h3><p>Des drones autonomes pour le concours DroneLoad, et du pilotage FPV.</p></a>
-<a class="pole" href="astronomie.html">${photo('light-painting', 'Le nom EirSpace écrit à la lumière pendant une soirée astronomie')}<h3>Astronomie</h3><p>Des soirées d'observation avec notre propre matériel, ouvertes aux débutants.</p></a>
+<a class="pole" href="fusees">${photo('decollage-beaujoleirb', "Beaujol'Eirb quitte sa rampe de lancement")}<h3>Fusées</h3><p>Des mini-fusées construites en un an, et des fusées expérimentales qui en demandent deux ou trois. On les lance au C'Space.</p></a>
+<a class="pole" href="drones">${photo('droneload-2026', 'Le drone EirSpace en vol à la finale DroneLoad 2026')}<h3>Drones</h3><p>Des drones autonomes pour le concours DroneLoad, et du pilotage FPV.</p></a>
+<a class="pole" href="astronomie">${photo('light-painting', 'Le nom EirSpace écrit à la lumière pendant une soirée astronomie')}<h3>Astronomie</h3><p>Des soirées d'observation avec notre propre matériel, ouvertes aux débutants.</p></a>
 </div></div></section>
 <section class="bande"><div class="dans duo haut">
 <figure>${photo('beaujoleirb', "Deux membres de l'équipe avec Beaujol'Eirb avant le lancement")}<figcaption class="credit">Beaujol'Eirb avant son lancement. ${AUDE}</figcaption></figure>
@@ -129,11 +129,11 @@ ${bascule}
 <li><h3>Missile Sol-Eirb est retombée sans parachute</h3><p>Elle avait passé les qualifications et décollé le même jour que Beaujol'Eirb.</p></li>
 <li><h3>Troisièmes à DroneLoad</h3><p>C'est le concours de drones autonomes de Planète Sciences et Safran. La finale avait lieu en juin.</p></li>
 <li><h3>SkyFinder a décollé</h3><p>Il tient en l'air en mode drone. Le basculement des ailes marche au sol, pas encore en vol.</p></li>
-</ul><a class="suite" href="histoire.html">Toute l'histoire depuis 2010</a></div>
+</ul><a class="suite" href="histoire">Toute l'histoire depuis 2010</a></div>
 </div></section>
 <section class="bande"><div class="dans duo inverse">
 <figure>${photo('equipe-2026', "L'équipe EirSpace devant l'école, avec le drapeau de l'association")}</figure>
-<div><h2>Pas besoin de s'y connaître</h2><p class="intro">On fait de l'électronique, du code, de la mécanique. Tout ça s'apprend sur les projets, avec ceux qui sont là depuis plus longtemps. Écris-nous pour savoir quand passer au local.</p><a class="suite" href="equipe.html">Voir l'équipe</a></div>
+<div><h2>Pas besoin de s'y connaître</h2><p class="intro">On fait de l'électronique, du code, de la mécanique. Tout ça s'apprend sur les projets, avec ceux qui sont là depuis plus longtemps. Écris-nous pour savoir quand passer au local.</p><a class="suite" href="equipe">Voir l'équipe</a></div>
 </div></section>
 ${appel}`);
 
@@ -209,7 +209,7 @@ ${titrePage('Nos fusées', "On les dessine et on les fabrique pendant l'année s
 <ul class="legende"><li>${fusee('n')}Vol nominal</li><li>${fusee('b')}Parachute non ouvert ou en torche</li><li>${fusee('l')}Résultat non archivé</li></ul>
 <p class="credit">D'après nos attestations de vol et nos archives. Il manque les années pour lesquelles on n'a rien retrouvé.</p></div></section>
 <section class="bande"><div class="dans"><h2>Riah quitte sa rampe</h2><div class="trois defile"><figure>${photo('riah-1', 'Riah en rampe')}<figcaption class="credit">En rampe</figcaption></figure><figure>${photo('riah-2', 'Mise à feu de Riah')}<figcaption class="credit">Mise à feu</figcaption></figure><figure>${photo('riah-3', 'Décollage de Riah')}<figcaption class="credit">Décollage</figcaption></figure></div>
-<p class="credit">Vol nominal, C'Space 2016. Photos : Antoine Renaud.</p><a class="suite" href="histoire.html">Voir toutes nos fusées</a></div></section>
+<p class="credit">Vol nominal, C'Space 2016. Photos : Antoine Renaud.</p><a class="suite" href="histoire">Voir toutes nos fusées</a></div></section>
 ${appel}`);
 
 /* ---------- Drones ---------- */
@@ -220,12 +220,12 @@ ${titrePage('Nos drones', "On fabrique des drones autonomes pour le concours Dro
 <div><h2>DroneLoad</h2><p class="intro">Planète Sciences et Safran organisent chaque année ce concours de drones autonomes. EirSpace y participe depuis la première édition, en 2018.</p></div>
 <ul class="liste" style="margin-top:0"><li><h3>2026 : troisième place</h3><p>Thème « Transporte, coopère et explore », avec une équipe menée par Maxime Lesca.</p></li><li><h3>2024 : participation</h3><p>L'équipe drone était au concours, mais on n'a pas gardé trace du résultat.</p></li><li><h3>2018 : troisième place</h3><p>Ikran était le seul drone du concours à voler entièrement en automatique.</p></li></ul>
 </div></section>
-<section class="bande noir"><div class="dans duo"><div><h2>SkyFinder</h2><p class="intro">C'est le plus gros projet du pôle. Ici, il est en mode drone, les ailes repliées le long du fuselage. L'étape suivante est de les ouvrir en plein vol.</p><a class="suite" href="skyfinder.html">Voir le projet SkyFinder</a></div>${maquette}</div></section>
+<section class="bande noir"><div class="dans duo"><div><h2>SkyFinder</h2><p class="intro">C'est le plus gros projet du pôle. Ici, il est en mode drone, les ailes repliées le long du fuselage. L'étape suivante est de les ouvrir en plein vol.</p><a class="suite" href="skyfinder">Voir le projet SkyFinder</a></div>${maquette}</div></section>
 <section class="bande"><div class="dans"><h2>À l'atelier et en vol</h2><div class="colonnes legendes">
 <figure>${photo('atelier-drone', "Deux membres assemblent un drone")}<figcaption>On imprime les châssis en 3D, puis on soude, on câble et on règle les moteurs nous-mêmes.</figcaption></figure>
 <figure>${photo('voliere', "La volière d'essais du concours")}<figcaption>La volière du concours. Le drone doit s'y repérer et accomplir sa mission sans pilote.</figcaption></figure>
 <figure>${img('projets/hunter.webp', 'Le drone Hunter en vol')}<figcaption>Hunter, un drone de 2017. Cette année, Marco Cirou s'occupe du FPV, où l'on pilote avec des lunettes vidéo.</figcaption></figure>
-</div><a class="suite" href="histoire.html">Tous nos drones depuis 2012</a></div></section>
+</div><a class="suite" href="histoire">Tous nos drones depuis 2012</a></div></section>
 ${appel}`);
 
 /* ---------- Astronomie ---------- */
@@ -308,16 +308,16 @@ page('mentions-legales', 'Mentions légales | EirSpace', "Éditeur, hébergeur e
 <p class="credit">Dernière mise à jour : 21 décembre 2026.</p>
 </div></section>`);
 
-page('404', 'Page introuvable | EirSpace', 'Cette page n’existe pas ou plus.', `<section class="titre" style="min-height:60vh"><div class="dans"><h1>Cette page n'existe plus</h1><p class="intro">Le site a changé. Repars de l'accueil, ou cherche un projet dans l'histoire de l'association.</p><p class="boutons"><a class="bouton" href="/index.html">Retour à l'accueil</a><a class="bouton clair" href="/histoire.html">Voir l'histoire</a></p></div></section>`);
+page('404', 'Page introuvable | EirSpace', 'Cette page n’existe pas ou plus.', `<section class="titre" style="min-height:60vh"><div class="dans"><h1>Cette page n'existe plus</h1><p class="intro">Le site a changé. Repars de l'accueil, ou cherche un projet dans l'histoire de l'association.</p><p class="boutons"><a class="bouton" href="/">Retour à l'accueil</a><a class="bouton clair" href="/histoire">Voir l'histoire</a></p></div></section>`);
 // La page 404 est servie depuis n'importe quelle adresse : ses liens partent de la racine
-writeFileSync(join(racine, '404.html'), readFileSync(join(racine, '404.html'), 'utf8').replace(/(href|src)="(?!\/|https?:|mailto:|#)/g, '$1="/').replace(/<link rel="canonical"[^>]*>\n/, '<meta name="robots" content="noindex">\n'));
+writeFileSync(join(racine, '404.html'), readFileSync(join(racine, '404.html'), 'utf8').replace(/(href|src)="(?!\/|https?:|mailto:|#)/g, '$1="/').replaceAll('href="/./"', 'href="/"').replace(/<link rel="canonical"[^>]*>\n/, '<meta name="robots" content="noindex">\n'));
 
 /* ---------- Anciennes adresses ---------- */
 const anciennes = { rocket: 'fusees', rocket_history: 'histoire', drone: 'drones', drone_history: 'histoire', astronomy: 'astronomie', astronomy_pictures: 'astronomie', team: 'equipe', former_teams: 'equipe', partnership: 'contact', projects: 'skyfinder', video: 'skyfinder' };
 for (const [a, n] of Object.entries(anciennes)) writeFileSync(join(racine, a + '.html'), `<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Page déplacée | EirSpace</title><link rel="canonical" href="${SITE}${n}.html"><meta http-equiv="refresh" content="0;url=${n}.html"></head><body><p>Cette page a déménagé : <a href="${n}.html">continuer</a>.</p></body></html>
+<html lang="fr"><head><meta charset="utf-8"><title>Page déplacée | EirSpace</title><link rel="canonical" href="${SITE}${n}"><meta http-equiv="refresh" content="0;url=${n}"></head><body><p>Cette page a déménagé : <a href="${n}">continuer</a>.</p></body></html>
 `);
-const pages = ['', ...onglets.map(([f]) => f + '.html'), 'mentions-legales.html'];
+const pages = ['', ...onglets.map(([f]) => f), 'mentions-legales'];
 writeFileSync(join(racine, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(racine, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 writeFileSync(join(racine, 'manifest.webmanifest'), JSON.stringify({ name: 'EirSpace', short_name: 'EirSpace', start_url: '/', display: 'browser', background_color: '#ffffff', theme_color: '#ffffff', icons: [192, 512].map((t) => ({ src: `assets/img/manifest-icon-${t}.png`, sizes: `${t}x${t}`, type: 'image/png' })) }, null, 2));
