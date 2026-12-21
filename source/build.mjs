@@ -58,7 +58,7 @@ const page = (nom, titre, description, corps, ton = '') => {
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/img/favicon-32x32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/css/site.css?v=5">
+<link rel="stylesheet" href="assets/css/site.css?v=6">
 ${nom === 'index' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'EirSpace', url: SITE, logo: SITE + 'assets/img/manifest-icon-512.png', email: MAIL, foundingDate: '2010', sameAs: [INSTA, LINKEDIN, GITHUB], address: { '@type': 'PostalAddress', streetAddress: '1 avenue du Docteur Albert Schweitzer', postalCode: '33400', addressLocality: 'Talence', addressCountry: 'FR' } })}</script>\n` : ''}</head>
 <body${ton ? ` class="ton-${ton}"` : ''}>
 <a class="aller" href="#contenu">Aller au contenu</a>
@@ -79,7 +79,7 @@ ${corps}
 </div>
 <div class="bas"><span>EirSpace, association loi 1901</span><span><a href="${INSTA}">Instagram</a> &nbsp; <a href="${LINKEDIN}">LinkedIn</a> &nbsp; <a href="${TELEGRAM}">Telegram</a> &nbsp; <a href="${GITHUB}">GitHub</a></span></div>
 </div></footer>
-<script src="assets/js/site.js?v=4"></script>
+<script src="assets/js/site.js?v=5"></script>
 </body>
 </html>
 `);
@@ -247,7 +247,7 @@ page('histoire', "L'histoire d'EirSpace depuis 2010", "Toutes les fusées, tous 
 ${titrePage("Seize ans de projets", "Toni Youssef fonde le club en février 2010, avec Jérémie Prades et Khalil Sifeddine. Ils sont six, rangent leur matériel dans une armoire et construisent deux mini-fusées. Le club devient une association en avril 2017.")}
 <section class="bande" style="padding-top:0"><div class="dans">
 <div class="filtres" role="group" aria-label="Filtrer les projets" style="margin:0 0 clamp(36px,4vw,56px)">${[['tout', 'Tout'], ['minif', 'Mini-fusées'], ['fusex', 'Fusées expérimentales'], ['drone', 'Drones'], ['autre', 'Autres projets']].map(([t, n], i) => `<button type="button" data-type="${t}" aria-pressed="${!i}">${n}</button>`).join('')}</div>
-<div class="saisons"><svg class="trajectoire" aria-hidden="true" focusable="false"><path class="prevue"/><path class="volee"/><g class="points"></g><g class="engin-vol"><g class="parachute"><path class="toile-p" d="M-15-24C-15-43 15-43 15-24L7.5-27 0-24-7.5-27Z"/><path class="fils" d="M-15-24 0-13 15-24M0-24V-13"/></g><path class="flamme" d="M-3 11 0 24 3 11Z"/><path class="corps" d="M0-15C4-8 4.5-2 4.5 3L9 12 3 10H-3L-9 12-4.5 3C-4.5-2-4-8 0-15Z"/></g></svg>
+<div class="saisons"><svg class="trajectoire" aria-hidden="true" focusable="false"><defs><path id="etoile" d="M -0.2 -16.2 C -0.3 -15.9 -0.5 -14.8 -0.5 -13.9 C -0.9 -10.1 -2 -4.6 -2.8 -3.6 C -3.6 -2.4 -6.3 -1.6 -11 -1 C -14.4 -0.5 -15.7 -0.2 -15.4 0 C -14.9 0.3 -12.7 0.6 -10.2 0.8 C -4.3 1.3 -2.3 2.6 -1.7 6 C -1.2 8.8 -0.7 12 -0.3 15.7 C -0.1 17.2 0.3 16.6 0.4 14.6 C 0.9 9.2 1.7 4.4 2.5 3.3 C 3.4 2.1 6.7 0.8 9.3 0.8 C 10.7 0.8 15.2 0.1 15.4 -0.1 C 15.6 -0.2 12.8 -0.7 7.3 -1.6 C 2.3 -2.3 1.4 -3.9 0.6 -13.3 C 0.5 -14.8 0.3 -16.2 0.2 -16.4 L 0 -16.7 -0.2 -16.2Z"/></defs><path class="prevue"/><path class="volee"/><g class="points"></g><path class="sillage"/><use class="astre-vol" href="#etoile"/></svg>
 ${saisons.map((s, i) => `<section class="saison${i % 2 ? ' droite' : ''}" id="s${s.annee}"><div><h2>${s.annee}</h2><p>${s.titre}</p></div><div class="engins">${s.projets.map(engin).join('')}</div></section>`).join('\n')}
 </div></div></section>
 ${appel}`);
@@ -298,9 +298,14 @@ page('inventaire', "Multi-inventory, l'inventaire du local | EirSpace", "Multi-i
 page('mentions-legales', 'Mentions légales | EirSpace', "Éditeur, hébergeur et données personnelles du site d'EirSpace.", `
 <section class="titre"><div class="dans prose"><h1>Mentions légales</h1>
 <h2>Éditeur</h2><p>EirSpace, association à but non lucratif régie par la loi du 1er juillet 1901, enregistrée au RNA sous le numéro W332021661.<br>ENSEIRB-MATMECA, 1 avenue du Docteur Albert Schweitzer, 33400 Talence.<br><a href="mailto:${MAIL}">${MAIL}</a></p><p>Le bureau de l'association est responsable de la publication.</p>
-<h2>Hébergeur</h2><p>GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
-<h2>Textes et images</h2><p>Sauf mention contraire, les textes et les photographies appartiennent à EirSpace. Les photos du C'Space 2026 sont d'Aude Meunier, pour Planète Sciences. Celles de Riah et de Tiwaz sont d'Antoine Renaud. La pose longue de la page Astronomie est de Pixeirb. Merci de nous écrire avant de les réutiliser.</p>
-<h2>Données personnelles</h2><p>Ce site ne dépose pas de cookie, ne mesure pas l'audience et ne charge rien depuis un autre site. Les personnes citées ou photographiées peuvent demander le retrait de leur nom ou de leur image à l'adresse ci-dessus.</p>
+<h2>Hébergement</h2><p>Le site est hébergé par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p><p>Les visites passent par le réseau de Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.</p>
+<h2>Logo</h2><p>Le logo d'EirSpace a été réalisé par Tanguy Renaudin. Merci de nous demander l'autorisation avant de l'utiliser.</p>
+<h2>Textes, photos et vidéos</h2><p>Sauf mention contraire, les textes, les photos, les vidéos et les modèles 3D appartiennent à EirSpace. Merci de nous écrire avant de les réutiliser.</p>
+<ul><li>Photos du C'Space 2026 : Aude Meunier, pour Planète Sciences.</li><li>Photos de Riah et de Tiwaz : Antoine Renaud.</li><li>Pose longue de la page Astronomie : Pixeirb.</li><li>Calculs aérodynamiques de SkyFinder : Louis Escot.</li></ul>
+<p>Les logos et les marques de nos partenaires appartiennent à leurs propriétaires.</p>
+<h2>Données personnelles</h2><p>Ce site ne dépose pas de cookie, ne mesure pas l'audience et n'a pas de formulaire. Pour afficher les pages et protéger le site, GitHub et Cloudflare reçoivent des données techniques, comme l'adresse IP des visiteurs.</p><p>Si tu nous écris, on se sert de ton adresse uniquement pour te répondre.</p><p>Le site cite des membres et des anciens de l'association, parfois avec leur photo. Chacun peut demander à consulter, corriger ou retirer ce qui le concerne, en écrivant à <a href="mailto:${MAIL}">${MAIL}</a>. En cas de désaccord, il est possible de saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+<h2>Liens externes</h2><p>YouTube, les réseaux sociaux et les sites de nos partenaires ont leurs propres règles. EirSpace n'est pas responsable de leur contenu.</p>
+<p class="credit">Dernière mise à jour : 21 décembre 2026.</p>
 </div></section>`);
 
 page('404', 'Page introuvable | EirSpace', 'Cette page n’existe pas ou plus.', `<section class="titre" style="min-height:60vh"><div class="dans"><h1>Cette page n'existe plus</h1><p class="intro">Le site a changé. Repars de l'accueil, ou cherche un projet dans l'histoire de l'association.</p><p class="boutons"><a class="bouton" href="/index.html">Retour à l'accueil</a><a class="bouton clair" href="/histoire.html">Voir l'histoire</a></p></div></section>`);

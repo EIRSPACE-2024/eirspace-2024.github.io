@@ -91,13 +91,13 @@ for (const film of document.querySelectorAll('.film')) {
   regler();
 }
 
-// Histoire : une fusée suit la trajectoire. Elle descend sous parachute vers le passé, et remonte au moteur
+// Histoire : l'étoile du logo suit la courbe, avec une traînée qui s'allonge avec la vitesse
 const frise = document.querySelector('.saisons');
 if (frise) {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, large = matchMedia('(min-width:1001px)');
   const svg = frise.querySelector('.trajectoire'), prevue = svg.querySelector('.prevue'), volee = svg.querySelector('.volee');
-  const points = svg.querySelector('.points'), fusee = svg.querySelector('.engin-vol');
-  let etapes = [], table = [], y = 0, demande = 0, dernier = scrollY;
+  const points = svg.querySelector('.points'), astre = svg.querySelector('.astre-vol'), sillage = svg.querySelector('.sillage');
+  let etapes = [], table = [], y = 0, demande = 0, avant = 0, elan = 0;
   const tracer = () => {
     const cadre = frise.getBoundingClientRect(), visibles = [...frise.querySelectorAll('.saison:not([hidden])')];
     visibles.forEach((s, i) => s.classList.toggle('droite', i % 2 === 1));
@@ -114,7 +114,7 @@ if (frise) {
       if (n) { const m = (e.bas + n.haut) / 2; d += `C${e.x} ${m} ${n.x} ${m} ${n.x} ${n.haut}`; }
     });
     prevue.setAttribute('d', d); volee.setAttribute('d', d);
-    points.innerHTML = etapes.map((e) => `<circle cx="${e.x}" cy="${e.haut + 22}" r="5"/>`).join('');
+    points.innerHTML = etapes.map((e) => `<g transform="translate(${e.x} ${e.haut + 22})"><circle r="5"/><use href="#etoile"/></g>`).join('');
     const total = prevue.getTotalLength();
     table = [];
     for (let l = 0; l <= total; l += 6) { const p = prevue.getPointAtLength(l); table.push([p.y, p.x, l]); }
@@ -129,20 +129,28 @@ if (frise) {
     if (Math.abs(but - y) < 0.5) y = but;
     let a = 0, b = table.length - 1;
     while (a < b) { const m = (a + b) >> 1; if (table[m][0] < y) a = m + 1; else b = m; }
-    const [py, px, l] = table[a];
-    fusee.setAttribute('transform', `translate(${px} ${py})`);
+    const p = table[a], q = table[Math.max(0, a - 1)], r = p[0] > q[0] ? (y - q[0]) / (p[0] - q[0]) : 1;
+    const px = q[1] + (p[1] - q[1]) * r, l = q[2] + (p[2] - q[2]) * r;
+    // La vitesse donne la longueur de la traînée et l'inclinaison de l'étoile. À l'arrêt, elle se redresse
+    elan = net === true ? 0 : elan * 0.7 + (l - avant) * 0.3; avant = l;
+    const sens = elan > 0 ? -1 : 1, pas = Math.round(Math.min(Math.abs(elan) * 9, 320) / 6), gauche = [], droite = [];
+    for (let i = 0; i <= pas; i++) {
+      const c = i ? table[a - (sens < 0) + sens * i] : [y, px], o = table[a - (sens < 0) + sens * (i + 1)];
+      if (!c || !o) break;
+      const dx = o[1] - c[1], dy = o[0] - c[0], n = Math.hypot(dx, dy) || 1, e = 3.6 * (1 - i / pas);
+      gauche.push(`${c[1] - dy / n * e} ${c[0] + dx / n * e}`); droite.unshift(`${c[1] + dy / n * e} ${c[0] - dx / n * e}`);
+    }
+    sillage.setAttribute('d', gauche.length > 1 ? `M${gauche.concat(droite).join('L')}Z` : '');
+    astre.setAttribute('transform', `translate(${px} ${y}) rotate(${Math.max(-45, Math.min(45, elan * 2.2))})`);
     volee.style.strokeDasharray = `${l} ${volee.dataset.total}`;
     let actif = 0;
     etapes.forEach((e, i) => { const passe = e.haut + 20 <= y; points.children[i].classList.toggle('passe', passe); if (passe) actif = i; });
     etapes.forEach((e, i) => e.s.classList.toggle('active', i === actif));
-    if (y !== but) demande = requestAnimationFrame(placer);
+    if (y !== but || Math.abs(elan) > 0.05) demande = requestAnimationFrame(placer);
   };
   if (!calme) {
     frise.classList.add('anime');
-    addEventListener('scroll', () => {
-      if (Math.abs(scrollY - dernier) > 3) { svg.classList.toggle('monte', scrollY < dernier); dernier = scrollY; }
-      demande ||= requestAnimationFrame(placer);
-    }, { passive: true });
+    addEventListener('scroll', () => { demande ||= requestAnimationFrame(placer); }, { passive: true });
     const guetteur = new IntersectionObserver((vus) => { for (const v of vus) if (v.isIntersecting || v.boundingClientRect.top < 0) { v.target.classList.remove('attend'); guetteur.unobserve(v.target); } }, { rootMargin: '0px 0px -8% 0px' });
     for (const e of frise.querySelectorAll('.engin')) if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('attend'); guetteur.observe(e); }
   }

@@ -225,7 +225,7 @@ a:hover{text-decoration-thickness:2px}
 .presidences{columns:3 260px;column-gap:48px;margin-top:32px}
 .presidences li{display:flex;gap:20px;padding:6px 0;break-inside:avoid}
 .presidences span{color:var(--gris);font-variant-numeric:tabular-nums}
-.prose h2{font-size:clamp(24px,2.2vw,32px);margin:56px 0 0}.prose p{margin-top:16px;max-width:70ch}
+.prose h2{font-size:clamp(24px,2.2vw,32px);margin:56px 0 0}.prose p{margin-top:16px;max-width:70ch}.prose ul{margin:16px 0 0;padding-left:1.1em;list-style:square;max-width:70ch}.prose li{margin-top:6px}.prose li::marker{color:var(--ambre)}
 
 /* Pied */
 .pied{background:var(--encre);color:var(--blanc);padding:clamp(56px,6vw,88px) var(--marge) 36px}
@@ -253,7 +253,7 @@ a:hover{text-decoration-thickness:2px}
 .lecture{font-family:inherit;font-size:inherit;cursor:pointer}.lecture[hidden]{display:none}
 @media(max-width:900px){.film{min-height:0;flex-direction:column;align-items:stretch;background:var(--blanc)}.film video{position:static;height:auto;aspect-ratio:4/4.2;object-position:56% 50%}.film .dans{padding-top:32px}}
 
-/* Histoire : les saisons alternent de chaque côté d'une trajectoire de vol */
+/* Histoire : les saisons alternent de chaque côté d'une orbite, suivie par l'étoile du logo */
 .saisons{position:relative}
 .saison{position:relative;padding-block:clamp(56px,6.5vw,100px)}
 .saison:first-of-type{padding-top:16px}
@@ -261,12 +261,11 @@ a:hover{text-decoration-thickness:2px}
 .anime .saison:not(.active) h2{color:#8b8f96}
 .trajectoire{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1;fill:none}
 .prevue{stroke:#d3d5d8;stroke-width:1.5;stroke-dasharray:2 7;stroke-linecap:round}
-.volee{stroke:var(--ambre);stroke-width:2.5}
-.points circle{fill:var(--blanc);stroke:#b4b7bd;stroke-width:2;transition:stroke .3s,fill .3s}.points .passe{fill:var(--ambre);stroke:var(--ambre)}
-.engin-vol{visibility:hidden}.anime .engin-vol{visibility:visible}
-.corps{fill:var(--encre);stroke:var(--blanc);stroke-width:3;paint-order:stroke}.flamme{fill:var(--ambre);opacity:0;transition:opacity .25s}
-.parachute{transform-origin:0 -13px;transition:transform .35s,opacity .35s}.toile-p{fill:var(--ambre);stroke:var(--blanc);stroke-width:3;paint-order:stroke}.fils{stroke:var(--encre);stroke-width:1}
-.monte .parachute{transform:scale(.1);opacity:0}.monte .flamme{opacity:1}
+.volee{stroke:var(--ambre);stroke-width:1.5}
+.points circle{fill:var(--blanc);stroke:#b4b7bd;stroke-width:2;transition:opacity .3s}.points use{fill:var(--ambre);transform:scale(0);transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+.points .passe circle{opacity:0}.points .passe use{transform:scale(.62)}
+.astre-vol,.sillage{visibility:hidden;fill:var(--ambre)}.anime .astre-vol,.anime .sillage{visibility:visible}
+.astre-vol,.points use{stroke:var(--blanc);stroke-width:5;paint-order:stroke;stroke-linejoin:round}
 .engin.vedette{grid-column:1/-1;grid-template-columns:7fr 5fr;gap:clamp(20px,2.4vw,36px);align-items:end}
 .engin.vedette img,.engin.vedette[data-type=drone] img{width:100%;height:clamp(260px,27vw,400px)}
 .engin.vedette h3{font-size:clamp(24px,2.1vw,30px)}
